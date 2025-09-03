@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher's Day Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #FFDAB9, #50C878); /* Peach + Luxe Green */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Balloon animation */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 50px;
+      height: 70px;
+      background: radial-gradient(circle at 30% 30%, #fff, #ff6f61);
+      border-radius: 50% 50% 45% 55%;
+      opacity: 0.7;
+      animation: floatUp 10s infinite ease-in;
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 40px;
+      background: #555;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-120vh) rotate(10deg); }
+    }
+
+    .page {
+      width: 100%;
+      max-width: 500px;
+      padding: 20px;
+      position: relative;
+      z-index: 2; /* Above balloons */
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 30px 26px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      text-align: center;
+      display: none;
+      transition: all 0.3s ease-in-out;
+    }
+    .active { display: block; }
+
+    .tiny-title {
+      color: #50C878;
+      font-family: 'Merriweather', serif;
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+    .headline {
+      font-family: 'Merriweather', serif;
+      color: #222;
+      font-size: 20px;
+      margin: 15px 0;
+    }
+    .quote {
+      font-size: 15px;
+      color: #374151;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .message p {
+      font-size: 15px;
+      color: #334155;
+      line-height: 1.6;
+      margin: 10px 0;
+    }
+    .details {
+      list-style: none;
+      padding: 0;
+      text-align: left;
+      margin: 20px 0;
+      font-size: 15px;
+      color: #1e293b;
+    }
+    .details li { margin: 8px 0; }
+    .closing {
+      text-align: left;
+      color: #50C878;
+      font-weight: 600;
+    }
+
+    /* Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    input, select {
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: #50C878;
+      box-shadow: 0 0 4px rgba(80,200,120,0.4);
+    }
+    .btn {
+      background: linear-gradient(135deg, #FFDAB9, #50C878);
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .back-btn {
+      margin-top: 20px;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 500;
+    }
+    .back-btn:hover { background: #cbd5e1; }
+  </style>
+</head>
+<body>
+
+  <!-- Balloons 🎈 -->
+  <div class="balloon" style="left:10%; animation-duration:9s;"></div>
+  <div class="balloon" style="left:30%; animation-duration:11s; background: radial-gradient(circle at 30% 30%, #fff, #50C878);"></div>
+  <div class="balloon" style="left:70%; animation-duration:13s; background: radial-gradient(circle at 30% 30%, #fff, #FFDAB9);"></div>
+  <div class="balloon" style="left:85%; animation-duration:10s; background: radial-gradient(circle at 30% 30%, #fff, #ff9a8b);"></div>
+
+  <div class="page">
+
+    <!-- Welcome Card -->
+    <div class="card active" id="welcome-card">
+      <h2 class="tiny-title">🎉 Welcome 🎉</h2>
+      <p class="quote">“Your gracious presence will add dignity to the event and make the occasion truly memorable.” 🌹✨</p>
+      <form id="welcome-form">
+        <input type="text" id="name" placeholder="Enter Teacher's Name" required>
+        <select id="title">
+          <option value="Respected Sir">🙏 Respected Sir</option>
+          <option value="Respected Madam">🌸 Respected Madam</option>
+          <option value="Honorable Teacher">📘 Honorable Teacher</option>
+        </select>
+        <button type="submit" class="btn">🎈 Show Invitation</button>
+      </form>
+    </div>
+
+    <!-- Invitation Card -->
+    <div class="card" id="invitation-card">
+      <h2 class="tiny-title">📩 Invitation 📩</h2>
+      <h1 class="headline"><span id="title-text"></span> <span id="teacher-name"></span>,</h1>
+      <div class="message">
+        <p>On the occasion of <b>Teacher’s Day</b>, we are privileged to invite you to a celebration recognizing your invaluable guidance, dedication, and inspiration.</p>
+        <p>Your gracious presence will add dignity to the event and make this occasion truly memorable.</p>
+      </div>
+      <ul class="details">
+        <li>📅 <strong>Date:</strong> 4th September 2025</li>
+        <li>⏰ <strong>Time:</strong> 2:00  – 4:00 PM</li>
+        <li>📍 <strong>Venue:</strong> Open Auditorium</li>
+      </ul>
+      <p class="closing">With love & respect, 💖<br>Your Students</p>
+      <button class="btn back-btn" onclick="goBack()">← Back</button>
+    </div>
+
+  </div>
+
+  <script>
+    const form = document.getElementById('welcome-form');
+    const welcomeCard = document.getElementById('welcome-card');
+    const invitationCard = document.getElementById('invitation-card');
+    const teacherName = document.getElementById('teacher-name');
+    const titleText = document.getElementById('title-text');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const title = document.getElementById('title').value;
+
+      if(name){
+        teacherName.textContent = name;
+        titleText.textContent = title;
+        welcomeCard.classList.remove('active');
+        invitationCard.classList.add('active');
+      }
+    });
+
+    function goBack(){
+      invitationCard.classList.remove('active');
+      welcomeCard.classList.add('active');
+    }
+  </script>
+</body>
+</html>
